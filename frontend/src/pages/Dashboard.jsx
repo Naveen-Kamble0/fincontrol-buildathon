@@ -1,38 +1,51 @@
 import { useEffect, useState } from "react";
 
 import Navbar from "../components/Navbar";
-import StatCard from "../components/StatCard";
 import ExceptionCard from "../components/ExceptionCard";
 import LoadingScreen from "../components/LoadingScreen";
-
+import StatusBadge from "../components/StatusBadge";
 import { exceptionApi, healthApi } from "../services/api";
+
 import "./Dashboard.css";
+
 function Dashboard() {
   const [exceptions, setExceptions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [backendStatus, setBackendStatus] = useState("checking");
   const [error, setError] = useState("");
+  const [selectedException, setSelectedException] =
+    useState(null);
 
   const loadDashboard = async () => {
     setLoading(true);
     setError("");
 
     try {
-      const [healthResponse, exceptionResponse] =
-        await Promise.all([
-          healthApi.check(),
-          exceptionApi.getAll(),
-        ]);
+      const [
+        healthResponse,
+        exceptionResponse,
+      ] = await Promise.all([
+        healthApi.check(),
+        exceptionApi.getAll(),
+      ]);
 
-      if (healthResponse.data?.status === "healthy") {
+      if (
+        healthResponse.data?.status ===
+        "healthy"
+      ) {
         setBackendStatus("healthy");
       } else {
         setBackendStatus("unknown");
       }
 
-      setExceptions(exceptionResponse.data || []);
+      setExceptions(
+        exceptionResponse.data || [],
+      );
     } catch (err) {
-      console.error("Dashboard loading failed:", err);
+      console.error(
+        "Dashboard loading failed:",
+        err,
+      );
 
       setBackendStatus("offline");
 
@@ -54,37 +67,58 @@ function Dashboard() {
     }
   };
 
+  const handleOpenCase = (exception) => {
+    setSelectedException(exception);
+  };
+
   useEffect(() => {
-    loadDashboard();
+    const loadInitialDashboard = async () => {
+      await loadDashboard();
+    };
+
+    loadInitialDashboard();
   }, []);
 
   if (loading) {
     return (
-      <LoadingScreen message="Loading operations dashboard..." />
+      <LoadingScreen
+        message="Loading operations dashboard..."
+      />
     );
   }
 
-  const totalExceptions = exceptions.length;
+  const totalExceptions =
+    exceptions.length;
 
-  const openExceptions = exceptions.filter(
-    (exception) => exception.status === "open",
-  ).length;
+  const openExceptions =
+    exceptions.filter(
+      (exception) =>
+        exception.status === "open",
+    ).length;
 
-  const assignedExceptions = exceptions.filter(
-    (exception) => exception.status === "assigned",
-  ).length;
+  const assignedExceptions =
+    exceptions.filter(
+      (exception) =>
+        exception.status === "assigned",
+    ).length;
 
-  const investigatingExceptions = exceptions.filter(
-    (exception) => exception.status === "investigating",
-  ).length;
+  const investigatingExceptions =
+    exceptions.filter(
+      (exception) =>
+        exception.status === "investigating",
+    ).length;
 
-  const humanReviewCases = exceptions.filter(
-    (exception) => exception.requires_human_review === true,
-  ).length;
+  const humanReviewCases =
+    exceptions.filter(
+      (exception) =>
+        exception.requires_human_review === true,
+    ).length;
 
-  const criticalCases = exceptions.filter(
-    (exception) => exception.priority === "critical",
-  ).length;
+  const criticalCases =
+    exceptions.filter(
+      (exception) =>
+        exception.priority === "critical",
+    ).length;
 
   const recentExceptions = [...exceptions]
     .reverse()
@@ -107,11 +141,15 @@ function Dashboard() {
               FINANCIAL OPERATIONS
             </div>
 
-            <h1>Operations Dashboard</h1>
+            <h1>
+              Operations Dashboard
+            </h1>
 
             <p>
-              Centralized visibility into reconciliation,
-              exceptions, operational activity, and system health.
+              Centralized visibility into
+              reconciliation, exceptions,
+              operational activity, and
+              system health.
             </p>
           </div>
 
@@ -122,9 +160,11 @@ function Dashboard() {
 
             <div>
               <strong>
-                {backendStatus === "healthy"
+                {backendStatus ===
+                "healthy"
                   ? "Systems operational"
-                  : backendStatus === "checking"
+                  : backendStatus ===
+                      "checking"
                     ? "Checking systems"
                     : "Backend unavailable"}
               </strong>
@@ -142,10 +182,15 @@ function Dashboard() {
 
         {error && (
           <div className="dashboard-alert">
-            <div className="alert-icon">!</div>
+            <div className="alert-icon">
+              !
+            </div>
 
             <div className="alert-content">
-              <strong>Unable to load some data</strong>
+              <strong>
+                Unable to load some data
+              </strong>
+
               <span>{error}</span>
             </div>
 
@@ -258,24 +303,24 @@ function Dashboard() {
           <div className="dashboard-main-panel">
 
             <div className="dashboard-panel-header">
-
               <div>
                 <span className="dashboard-section-label">
                   EXCEPTION MONITOR
                 </span>
 
-                <h2>Recent exception cases</h2>
+                <h2>
+                  Recent exception cases
+                </h2>
 
                 <p>
-                  Latest reconciliation exceptions requiring
-                  operational visibility.
+                  Latest reconciliation exceptions
+                  requiring operational visibility.
                 </p>
               </div>
 
               <div className="case-count-badge">
                 {totalExceptions} cases
               </div>
-
             </div>
 
             {recentExceptions.length === 0 ? (
@@ -285,11 +330,15 @@ function Dashboard() {
                   ✓
                 </div>
 
-                <h3>No exception cases</h3>
+                <h3>
+                  No exception cases
+                </h3>
 
                 <p>
-                  The reconciliation engine currently has no
-                  stored exceptions requiring investigation.
+                  The reconciliation engine
+                  currently has no stored
+                  exceptions requiring
+                  investigation.
                 </p>
 
                 <span className="empty-status">
@@ -299,12 +348,15 @@ function Dashboard() {
               </div>
             ) : (
               <div className="dashboard-exception-list">
-                {recentExceptions.map((exception) => (
-                  <ExceptionCard
-                    key={exception.case_id}
-                    exception={exception}
-                  />
-                ))}
+                {recentExceptions.map(
+                  (exception) => (
+                    <ExceptionCard
+                      key={exception.case_id}
+                      exception={exception}
+                      onOpen={handleOpenCase}
+                    />
+                  ),
+                )}
               </div>
             )}
 
@@ -324,7 +376,9 @@ function Dashboard() {
                     CASE BREAKDOWN
                   </span>
 
-                  <h2>Operational status</h2>
+                  <h2>
+                    Operational status
+                  </h2>
                 </div>
 
                 <span className="side-card-icon">
@@ -340,7 +394,9 @@ function Dashboard() {
                     Open
                   </div>
 
-                  <strong>{openExceptions}</strong>
+                  <strong>
+                    {openExceptions}
+                  </strong>
                 </div>
 
                 <div className="status-row">
@@ -349,7 +405,9 @@ function Dashboard() {
                     Assigned
                   </div>
 
-                  <strong>{assignedExceptions}</strong>
+                  <strong>
+                    {assignedExceptions}
+                  </strong>
                 </div>
 
                 <div className="status-row">
@@ -358,7 +416,9 @@ function Dashboard() {
                     Investigating
                   </div>
 
-                  <strong>{investigatingExceptions}</strong>
+                  <strong>
+                    {investigatingExceptions}
+                  </strong>
                 </div>
 
                 <div className="status-row">
@@ -367,7 +427,9 @@ function Dashboard() {
                     Critical
                   </div>
 
-                  <strong>{criticalCases}</strong>
+                  <strong>
+                    {criticalCases}
+                  </strong>
                 </div>
 
               </div>
@@ -395,10 +457,14 @@ function Dashboard() {
               </div>
 
               <p>
-                Financial matching decisions are performed
-                by the reconciliation engine using deterministic
-                rules. AI assistance does not independently
-                determine financial reconciliation outcomes.
+                Financial matching decisions
+                are performed by the
+                reconciliation engine using
+                deterministic rules. AI
+                assistance does not
+                independently determine
+                financial reconciliation
+                outcomes.
               </p>
 
               <div className="ai-card-footer">
@@ -435,6 +501,151 @@ function Dashboard() {
           </span>
 
         </section>
+
+        {/* =========================
+            CASE DETAIL MODAL
+        ========================= */}
+
+        {selectedException && (
+          <div
+            className="case-modal-backdrop"
+            onClick={() =>
+              setSelectedException(null)
+            }
+          >
+            <section
+              className="case-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="case-modal-title"
+              onClick={(event) =>
+                event.stopPropagation()
+              }
+            >
+
+              <div className="case-modal-header">
+                <div>
+                  <span className="dashboard-section-label">
+                    EXCEPTION CASE
+                  </span>
+
+                  <h2 id="case-modal-title">
+                    {selectedException.case_id}
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  className="case-modal-close"
+                  onClick={() =>
+                    setSelectedException(null)
+                  }
+                  aria-label="Close case details"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="case-modal-status">
+                <StatusBadge
+                  status={
+                    selectedException.status
+                  }
+                />
+              </div>
+
+              <div className="case-modal-reason">
+                <span>CASE REASON</span>
+
+                <strong>
+                  {selectedException.reason ||
+                    "Exception case"}
+                </strong>
+              </div>
+
+              <div className="case-modal-details">
+
+                <div>
+                  <span>
+                    Transaction
+                  </span>
+
+                  <strong>
+                    {
+                      selectedException.transaction_id
+                    }
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Priority</span>
+
+                  <strong>
+                    {
+                      selectedException.priority
+                    }
+                  </strong>
+                </div>
+
+                <div>
+                  <span>
+                    Reconciliation
+                  </span>
+
+                  <strong>
+                    {String(
+                      selectedException.reconciliation_status ||
+                        "",
+                    ).replace(
+                      /_/g,
+                      " ",
+                    )}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>
+                    Assigned to
+                  </span>
+
+                  <strong>
+                    {selectedException.assigned_to ||
+                      "Unassigned"}
+                  </strong>
+                </div>
+
+              </div>
+
+              <div className="case-modal-review">
+                <span className="case-modal-review-dot" />
+
+                <span>
+                  {selectedException.requires_human_review
+                    ? "Human review required"
+                    : "Automated review"}
+                </span>
+              </div>
+
+              <div className="case-modal-footer">
+                <span>
+                  Case details loaded from live
+                  backend data.
+                </span>
+
+                <button
+                  type="button"
+                  className="case-modal-action"
+                  onClick={() =>
+                    setSelectedException(null)
+                  }
+                >
+                  Close
+                </button>
+              </div>
+
+            </section>
+          </div>
+        )}
 
       </main>
     </div>

@@ -11,36 +11,38 @@ function AnimatedCounter({
   useEffect(() => {
     const numericValue = Number(value) || 0;
 
-    if (numericValue === 0) {
-      setCount(0);
-      return;
-    }
-
     let startTime = null;
+    let animationFrame;
 
     const animate = (currentTime) => {
       if (!startTime) {
         startTime = currentTime;
       }
 
-      const progress = Math.min(
-        (currentTime - startTime) / duration,
-        1,
-      );
+      const progress =
+        duration > 0
+          ? Math.min(
+              (currentTime - startTime) / duration,
+              1,
+            )
+          : 1;
 
       const easedProgress =
         1 - Math.pow(1 - progress, 3);
 
       setCount(
-        Math.floor(numericValue * easedProgress),
+        Math.floor(
+          numericValue * easedProgress,
+        ),
       );
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        animationFrame =
+          requestAnimationFrame(animate);
       }
     };
 
-    const animationFrame =
+    animationFrame =
       requestAnimationFrame(animate);
 
     return () => {

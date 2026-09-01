@@ -23,7 +23,10 @@ function Audit() {
 
       setExceptions(response.data || []);
     } catch (err) {
-      console.error("Audit case loading failed:", err);
+      console.error(
+        "Audit case loading failed:",
+        err,
+      );
 
       setError(
         "Unable to load exception cases for audit review.",
@@ -49,15 +52,22 @@ function Audit() {
 
       if (Array.isArray(data)) {
         setAuditEntries(data);
-      } else if (Array.isArray(data?.audit_entries)) {
+      } else if (
+        Array.isArray(data?.audit_entries)
+      ) {
         setAuditEntries(data.audit_entries);
-      } else if (Array.isArray(data?.entries)) {
+      } else if (
+        Array.isArray(data?.entries)
+      ) {
         setAuditEntries(data.entries);
       } else {
         setAuditEntries([]);
       }
     } catch (err) {
-      console.error("Audit loading failed:", err);
+      console.error(
+        "Audit loading failed:",
+        err,
+      );
 
       setError(
         "Unable to load the audit history for this case.",
@@ -68,12 +78,18 @@ function Audit() {
   };
 
   useEffect(() => {
-    loadCases();
+    const loadInitialCases = async () => {
+      await loadCases();
+    };
+
+    loadInitialCases();
   }, []);
 
   if (loading) {
     return (
-      <LoadingScreen message="Loading audit records..." />
+      <LoadingScreen
+        message="Loading audit records..."
+      />
     );
   }
 
@@ -104,7 +120,10 @@ function Audit() {
 
         {error && (
           <div className="dashboard-error">
-            <strong>Audit information unavailable</strong>
+            <strong>
+              Audit information unavailable
+            </strong>
+
             <span>{error}</span>
 
             <button
@@ -157,9 +176,7 @@ function Audit() {
                       type="button"
                       key={exception.case_id}
                       className={`audit-case-item ${
-                        isSelected
-                          ? "selected"
-                          : ""
+                        isSelected ? "selected" : ""
                       }`}
                       onClick={() =>
                         loadAudit(exception)
@@ -226,6 +243,7 @@ function Audit() {
                 {auditLoading ? (
                   <div className="audit-loading">
                     <div className="loading-spinner" />
+
                     <p>
                       Loading recorded actions...
                     </p>
@@ -248,33 +266,19 @@ function Audit() {
                     {auditEntries.map(
                       (entry, index) => {
                         const timestamp =
-                            entry.changed_at ||
-                            entry.timestamp ||
-                            entry.created_at ||
-                            entry.occurred_at ||
-                            entry.time;
+                          entry.changed_at ||
+                          entry.timestamp ||
+                          entry.created_at ||
+                          entry.occurred_at ||
+                          entry.time;
 
                         const actor =
-                            
-                            entry.actor_employee_id ||
-                            entry.actor ||
-                            entry.employee_id ||
-                            entry.performed_by ||
-                            "System";
+                          entry.actor_employee_id ||
+                          entry.actor ||
+                          entry.employee_id ||
+                          entry.performed_by ||
+                          "System";
 
-                        const formattedDateTime = timestamp
-                            ? new Date(timestamp).toLocaleString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                hour12: true,
-                                })
-                            : "";
-                          
-                          
-   
                         const action =
                           entry.action ||
                           entry.event ||
@@ -307,17 +311,25 @@ function Audit() {
                                 </strong>
 
                                 {timestamp && (
-                                    <time dateTime={String(timestamp)}>
-                                        {new Date(timestamp).toLocaleString("en-IN", {
-                                            day: "2-digit",
-                                            month: "short",
-                                            year: "numeric",
-                                            hour: "2-digit",
-                                            minute: "2-digit",
-                                            second: "2-digit",
-                                        })}
-          
-                                    </time>
+                                  <time
+                                    dateTime={String(
+                                      timestamp,
+                                    )}
+                                  >
+                                    {new Date(
+                                      timestamp,
+                                    ).toLocaleString(
+                                      "en-IN",
+                                      {
+                                        day: "2-digit",
+                                        month: "short",
+                                        year: "numeric",
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                        second: "2-digit",
+                                      },
+                                    )}
+                                  </time>
                                 )}
                               </div>
 

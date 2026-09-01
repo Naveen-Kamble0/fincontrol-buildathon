@@ -632,3 +632,427 @@
     gap: 10px;
   }
 }
+
+/* =========================================================
+   FINCONTROL AI — DASHBOARD VISUAL REFINEMENT
+   Presentation-only enhancement.
+   No dashboard logic or backend behavior is changed.
+   ========================================================= */
+
+.dashboard-page {
+  position: relative;
+}
+
+.dashboard-page::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 102, 255, 0.08),
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dashboard-hero,
+.dashboard-kpi-grid,
+.dashboard-content-grid,
+.dashboard-footer-status {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-kpi-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 102, 255, 0),
+    rgba(0, 102, 255, 0.45),
+    rgba(0, 102, 255, 0)
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.dashboard-kpi-card:hover::after {
+  opacity: 1;
+}
+
+.dashboard-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 14px 32px rgba(16, 24, 40, 0.08),
+    0 3px 10px rgba(0, 102, 255, 0.04);
+}
+
+.dashboard-main-panel,
+.dashboard-side-card,
+.dashboard-ai-card {
+  box-shadow:
+    0 8px 28px rgba(16, 24, 40, 0.045);
+}
+
+.dashboard-main-panel {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fcfdff 100%
+    );
+}
+
+.dashboard-panel-header {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 102, 255, 0.018),
+      transparent
+    );
+}
+
+.dashboard-side-card {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fcfdff 100%
+    );
+}
+
+.dashboard-side-card:hover {
+  box-shadow:
+    0 12px 30px rgba(16, 24, 40, 0.07);
+}
+
+.dashboard-ai-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-ai-card::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -110px;
+  top: -110px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dashboard-footer-status {
+  box-shadow:
+    0 5px 18px rgba(16, 24, 40, 0.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-kpi-card,
+  .dashboard-side-card {
+    transition: none;
+  }
+
+  .dashboard-kpi-card::after {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   EXCEPTION CASE DETAIL MODAL
+   Frontend-only interaction layer.
+   ========================================================= */
+
+.case-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(7, 27, 52, 0.42);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.case-modal {
+  position: relative;
+
+  width: min(680px, 100%);
+
+  max-height: min(760px, calc(100vh - 48px));
+
+  overflow-y: auto;
+
+  padding: 30px;
+
+  border: 1px solid rgba(228, 231, 236, 0.95);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fbfcfe 100%
+    );
+
+  box-shadow:
+    0 30px 80px rgba(7, 27, 52, 0.22),
+    0 8px 24px rgba(16, 24, 40, 0.08);
+}
+
+.case-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid #eef0f4;
+}
+
+.case-modal-header h2 {
+  margin: 8px 0 0;
+
+  color: #071b34;
+
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.case-modal-close {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+
+  background: #f9fafb;
+
+  color: #667085;
+
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.case-modal-close:hover {
+  background: #f2f4f7;
+  color: #101828;
+  border-color: #d0d5dd;
+}
+
+.case-modal-status {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 18px;
+}
+
+.case-modal-reason {
+  margin-top: 22px;
+
+  padding: 20px;
+
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+
+  background: #f9fafb;
+}
+
+.case-modal-reason span,
+.case-modal-details span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #98a2b3;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+.case-modal-reason strong {
+  display: block;
+
+  color: #101828;
+
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.case-modal-details {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+.case-modal-details > div {
+  padding: 17px;
+
+  border: 1px solid #eef0f4;
+  border-radius: 13px;
+
+  background: #ffffff;
+}
+
+.case-modal-details strong {
+  display: block;
+
+  color: #344054;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+
+  text-transform: capitalize;
+}
+
+.case-modal-review {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 18px;
+
+  padding: 13px 15px;
+
+  border-radius: 11px;
+
+  background: rgba(0, 200, 83, 0.055);
+
+  color: #475467;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.case-modal-review-dot {
+  width: 8px;
+  height: 8px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #00c853;
+
+  box-shadow:
+    0 0 0 4px rgba(0, 200, 83, 0.10);
+}
+
+.case-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid #eef0f4;
+}
+
+.case-modal-footer > span {
+  color: #98a2b3;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.case-modal-action {
+  padding: 11px 18px;
+
+  border-radius: 10px;
+
+  background: #0066ff;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 18px rgba(0, 102, 255, 0.18);
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.case-modal-action:hover {
+  background: #0052cc;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .case-modal-backdrop {
+    padding: 14px;
+  }
+
+  .case-modal {
+    padding: 22px;
+
+    border-radius: 18px;
+  }
+
+  .case-modal-details {
+    grid-template-columns: 1fr;
+  }
+
+  .case-modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .case-modal-action {
+    width: 100%;
+  }
+}

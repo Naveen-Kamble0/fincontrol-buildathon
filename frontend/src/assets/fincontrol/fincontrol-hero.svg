@@ -1,0 +1,214 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071A2D"/>
+      <stop offset="0.55" stop-color="#0A2540"/>
+      <stop offset="1" stop-color="#063B68"/>
+    </linearGradient>
+
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0066FF"/>
+      <stop offset="1" stop-color="#00A8FF"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00C853"/>
+      <stop offset="1" stop-color="#00A878"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-opacity="0.25"/>
+    </filter>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" rx="40" fill="url(#bg)"/>
+
+  <!-- Ambient glow -->
+  <circle cx="920" cy="120" r="180" fill="#0066FF" opacity="0.20" filter="url(#softGlow)"/>
+  <circle cx="180" cy="680" r="150" fill="#00C853" opacity="0.10" filter="url(#softGlow)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="1010" cy="120" r="190" stroke="white" stroke-opacity="0.08"/>
+  <circle cx="1010" cy="120" r="130" stroke="white" stroke-opacity="0.06"/>
+  <circle cx="120" cy="720" r="160" stroke="white" stroke-opacity="0.07"/>
+
+  <!-- Header -->
+  <rect x="70" y="55" width="1060" height="70" rx="18" fill="white" fill-opacity="0.07"/>
+
+  <rect x="95" y="75" width="32" height="32" rx="9" fill="url(#blue)"/>
+  <text x="111" y="97" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="13"
+        font-weight="700"
+        fill="white">FN</text>
+
+  <text x="145" y="98"
+        font-family="Arial, sans-serif"
+        font-size="18"
+        font-weight="700"
+        fill="white">FinControl AI</text>
+
+  <circle cx="1035" cy="90" r="6" fill="#00C853"/>
+  <text x="1055" y="96"
+        font-family="Arial, sans-serif"
+        font-size="13"
+        fill="white"
+        fill-opacity="0.65">SYSTEM ACTIVE</text>
+
+  <!-- Main heading -->
+  <text x="80" y="220"
+        font-family="Arial, sans-serif"
+        font-size="18"
+        font-weight="700"
+        letter-spacing="4"
+        fill="#6FA8FF">FINANCIAL CONTROL</text>
+
+  <text x="80" y="285"
+        font-family="Arial, sans-serif"
+        font-size="58"
+        font-weight="700"
+        fill="white">Every transaction.</text>
+
+  <text x="80" y="350"
+        font-family="Arial, sans-serif"
+        font-size="58"
+        font-weight="700"
+        fill="#4D8DFF">Under control.</text>
+
+  <text x="80" y="390"
+        font-family="Arial, sans-serif"
+        font-size="17"
+        fill="white"
+        fill-opacity="0.62">Reconciliation, exceptions and auditability</text>
+
+  <!-- Floating transaction card -->
+  <g filter="url(#shadow)">
+    <rect x="700" y="190" width="330" height="190" rx="24"
+          fill="white" fill-opacity="0.96"/>
+
+    <text x="730" y="225"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="700"
+          letter-spacing="1.5"
+          fill="#64748B">TRANSACTION</text>
+
+    <text x="730" y="270"
+          font-family="Arial, sans-serif"
+          font-size="30"
+          font-weight="700"
+          fill="#0A2540">₹84,520.00</text>
+
+    <rect x="730" y="295" width="105" height="30" rx="15" fill="#E8F8EF"/>
+    <circle cx="748" cy="310" r="5" fill="#00C853"/>
+
+    <text x="760" y="315"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="700"
+          fill="#087A43">MATCHED</text>
+
+    <text x="730" y="350"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          fill="#94A3B8">Reference</text>
+
+    <text x="805" y="350"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="600"
+          fill="#334155">TXN-284920</text>
+  </g>
+
+  <!-- Reconciliation visual -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="430" width="470" height="250" rx="26"
+          fill="white" fill-opacity="0.96"/>
+
+    <text x="605" y="470"
+          font-family="Arial, sans-serif"
+          font-size="13"
+          font-weight="700"
+          letter-spacing="1.5"
+          fill="#64748B">RECONCILIATION ENGINE</text>
+
+    <!-- Graph -->
+    <path d="M610 620 C670 570 700 590 750 545 C800 500 835 540 880 510 C925 480 955 500 1000 455"
+          stroke="url(#blue)"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+    <circle cx="610" cy="620" r="7" fill="#0066FF"/>
+    <circle cx="750" cy="545" r="7" fill="#0066FF"/>
+    <circle cx="880" cy="510" r="7" fill="#0066FF"/>
+    <circle cx="1000" cy="455" r="7" fill="#00C853"/>
+
+    <!-- Status -->
+    <rect x="605" y="505" width="120" height="32" rx="16" fill="#EFF6FF"/>
+
+    <text x="665" y="526"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="700"
+          fill="#0066FF">98.7% MATCH</text>
+
+    <!-- Bottom metrics -->
+    <text x="610" y="650"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          fill="#94A3B8">Transactions checked</text>
+
+    <text x="610" y="670"
+          font-family="Arial, sans-serif"
+          font-size="14"
+          font-weight="700"
+          fill="#0A2540">24,892</text>
+  </g>
+
+  <!-- Floating security card -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="485" width="330" height="155" rx="24"
+          fill="white" fill-opacity="0.96"/>
+
+    <circle cx="165" cy="530" r="22" fill="#E8F8EF"/>
+    <path d="M155 530 L163 538 L177 522"
+          stroke="#00C853"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <text x="205" y="526"
+          font-family="Arial, sans-serif"
+          font-size="14"
+          font-weight="700"
+          fill="#0A2540">Control verified</text>
+
+    <text x="205" y="548"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          fill="#64748B">All operational checks passed</text>
+
+    <line x1="145" y1="575" x2="425" y2="575"
+          stroke="#E2E8F0"/>
+
+    <text x="145" y="605"
+          font-family="Arial, sans-serif"
+          font-size="11"
+          fill="#94A3B8">SECURITY STATUS</text>
+
+    <text x="425" y="605"
+          text-anchor="end"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          font-weight="700"
+          fill="#00A878">PROTECTED</text>
+  </g>
+
+</svg>

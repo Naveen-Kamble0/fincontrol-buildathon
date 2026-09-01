@@ -56,8 +56,12 @@ function Employees() {
   };
 
   useEffect(() => {
-    loadEmployees();
-  }, []);
+  const loadInitialEmployees = async () => {
+    await loadEmployees();
+  };
+
+  loadInitialEmployees();
+}, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;

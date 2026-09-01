@@ -61,8 +61,12 @@ function Exceptions() {
     }
   };
 
-  useEffect(() => {
-    loadExceptions();
+    useEffect(() => {
+    const loadInitialExceptions = async () => {
+      await loadExceptions();
+    };
+
+    loadInitialExceptions();
   }, []);
 
   /* ============================================================

@@ -3,6 +3,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { authApi } from "../services/api";
+
 import "./Login.css";
 
 function Login() {
@@ -20,7 +21,10 @@ function Login() {
     setError("");
 
     if (!username.trim() || !password) {
-      setError("Username and password are required.");
+      setError(
+        "Username and password are required.",
+      );
+
       return;
     }
 
@@ -44,14 +48,14 @@ function Login() {
       );
 
       localStorage.setItem(
-  "fincontrol_employee_id",
-  employee_id,
-);
+        "fincontrol_employee_id",
+        employee_id,
+      );
 
-localStorage.setItem(
-  "fincontrol_role",
-  role,
-);
+      localStorage.setItem(
+        "fincontrol_role",
+        role,
+      );
 
       setPassword("");
 
@@ -60,7 +64,9 @@ localStorage.setItem(
       });
     } catch (err) {
       if (err.response?.data?.detail) {
-        setError(err.response.data.detail);
+        setError(
+          err.response.data.detail,
+        );
       } else {
         setError(
           "Unable to connect to the FinControl AI backend.",
@@ -75,10 +81,11 @@ localStorage.setItem(
     <main className="login-page">
       <section className="login-shell">
 
-        {/* Brand side */}
+        {/* =================================================
+            BRAND PANEL
+        ================================================= */}
 
         <div className="brand-panel">
-
           <div className="brand-mark">
             FN
           </div>
@@ -92,9 +99,9 @@ localStorage.setItem(
           </h1>
 
           <p className="brand-description">
-            Financial operations control for secure,
-            deterministic reconciliation and
-            exception management.
+            Financial operations control for
+            secure, deterministic reconciliation
+            and exception management.
           </p>
 
           <div className="security-note">
@@ -104,15 +111,16 @@ localStorage.setItem(
               Secure employee operations
             </span>
           </div>
-
         </div>
 
-        {/* Login side */}
+
+        {/* =================================================
+            LOGIN PANEL
+        ================================================= */}
 
         <div className="login-panel">
 
           <div className="login-header">
-
             <p className="eyebrow">
               EMPLOYEE PORTAL
             </p>
@@ -125,8 +133,12 @@ localStorage.setItem(
               Sign in to access FinControl AI
               operations.
             </p>
-
           </div>
+
+
+          {/* =================================================
+              LOGIN FORM
+          ================================================= */}
 
           <form
             className="login-form"
@@ -142,46 +154,67 @@ localStorage.setItem(
               type="text"
               value={username}
               onChange={(event) =>
-                setUsername(event.target.value)
+                setUsername(
+                  event.target.value,
+                )
               }
               placeholder="Enter your username"
               autoComplete="username"
               disabled={loading}
             />
 
+
             <label htmlFor="password">
               Password
             </label>
 
             <div className="password-input-wrapper">
-  <input
-    id="password"
-    type={showPassword ? "text" : "password"}
-    value={password}
-    onChange={(event) =>
-      setPassword(event.target.value)
-    }
-    placeholder="Enter your password"
-    autoComplete="current-password"
-    disabled={loading}
-  />
 
-  <button
-    type="button"
-    className="password-toggle"
-    onClick={() =>
-      setShowPassword((current) => !current)
-    }
-    disabled={loading}
-    aria-label={
-      showPassword
-        ? "Hide password"
-        : "Show password"
-    }
-  >
-    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-  </button>
-</div>
+              <input
+                id="password"
+                type={
+                  showPassword
+                    ? "text"
+                    : "password"
+                }
+                value={password}
+                onChange={(event) =>
+                  setPassword(
+                    event.target.value,
+                  )
+                }
+                placeholder="Enter your password"
+                autoComplete="current-password"
+                disabled={loading}
+              />
+
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() =>
+                  setShowPassword(
+                    (current) =>
+                      !current,
+                  )
+                }
+                disabled={loading}
+                aria-label={
+                  showPassword
+                    ? "Hide password"
+                    : "Show password"
+                }
+              >
+                {showPassword ? (
+                  <EyeOff size={18} />
+                ) : (
+                  <Eye size={18} />
+                )}
+              </button>
+
+            </div>
+
+
+            {/* ERROR MESSAGE */}
 
             {error && (
               <div
@@ -191,6 +224,9 @@ localStorage.setItem(
                 {error}
               </div>
             )}
+
+
+            {/* SIGN IN BUTTON */}
 
             <button
               type="submit"
@@ -203,6 +239,11 @@ localStorage.setItem(
             </button>
 
           </form>
+
+
+          {/* =================================================
+              FOOTER
+          ================================================= */}
 
           <div className="login-footer">
             <span>

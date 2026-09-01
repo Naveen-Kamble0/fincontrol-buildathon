@@ -1,0 +1,1117 @@
+/* =========================================================
+   FINCONTROL CINEMATIC EXPERIENCE
+   ========================================================= */
+
+.fc-experience {
+  position: relative;
+  width: 100%;
+  height: 6200px;
+  min-height: 700px;
+  background: #061525;
+}
+
+.fc-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: #061525;
+}
+
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.fc-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      circle at 78% 18%,
+      rgba(0, 102, 255, 0.34),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 16% 82%,
+      rgba(0, 200, 83, 0.16),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #061525 0%,
+      #082746 50%,
+      #073d69 100%
+    );
+}
+
+.fc-background::before {
+  content: "";
+
+  position: absolute;
+
+  width: 720px;
+  height: 720px;
+
+  right: -300px;
+  top: -360px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  box-shadow:
+    0 0 0 80px rgba(255, 255, 255, 0.018),
+    0 0 0 160px rgba(255, 255, 255, 0.012),
+    0 0 0 240px rgba(255, 255, 255, 0.008);
+}
+
+.fc-background::after {
+  content: "";
+
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  left: -300px;
+  bottom: -340px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(0, 200, 83, 0.09);
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.fc-panel {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 10;
+
+  overflow: hidden;
+}
+
+.fc-panel-hero {
+  z-index: 14;
+}
+
+.fc-panel-control {
+  z-index: 13;
+}
+
+.fc-panel-security {
+  z-index: 12;
+}
+
+.fc-panel-operations {
+  z-index: 11;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.fc-hero-content {
+  position: absolute;
+
+  left: 43%;
+  top: 48%;
+
+  width: min(820px, 62%);
+
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+
+  z-index: 40;
+}
+
+.fc-brand-mark {
+  width: 68px;
+  height: 68px;
+
+  margin: 0 auto 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0066ff,
+      #00c853
+    );
+
+  box-shadow:
+    0 20px 60px rgba(0, 102, 255, 0.28);
+}
+
+.fc-brand-mark span {
+  color: white;
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.fc-eyebrow {
+  margin: 0 0 22px;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+
+  color: #70a8ff;
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.fc-panel-hero h1 {
+  margin: 0;
+
+  font-size: clamp(
+    76px,
+    8.3vw,
+    132px
+  );
+
+  line-height: 0.92;
+
+  letter-spacing: -6px;
+
+  font-weight: 750;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+}
+
+.fc-panel-hero h1 span {
+  color: #00d46a;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.fc-panel-hero .fc-description {
+  width: min(650px, 100%);
+
+  max-width: 650px;
+
+  margin: 30px auto 0;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+
+/* =========================================================
+   SCROLL INDICATOR
+   ========================================================= */
+
+.fc-scroll-indicator {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 42px;
+}
+
+.fc-scroll-indicator span {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 240px;
+
+  padding: 16px 28px;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0066ff,
+      #00c853
+    );
+
+  color: white;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  box-shadow:
+    0 14px 35px rgba(0, 102, 255, 0.25);
+}
+
+.fc-scroll-indicator strong {
+  margin-top: 2px;
+
+  font-size: 30px;
+
+  font-weight: 300;
+
+  color: white;
+}
+
+
+/* =========================================================
+   HERO FLOATING VISUALS
+   ========================================================= */
+
+.fc-hero-visual {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 25;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   FLOATING CARD BASE
+   ========================================================= */
+
+.fc-floating-card {
+  position: absolute;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.20);
+
+  color: #10233c;
+}
+
+
+/* =========================================================
+   TRANSACTION CARD
+   ========================================================= */
+
+.fc-transaction-card {
+  right: 7%;
+  top: 27%;
+
+  width: 205px;
+
+  padding: 20px 20px 18px;
+}
+
+.fc-card-label {
+  display: block;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+
+  color: #8a97aa;
+}
+
+.fc-transaction-card > strong {
+  display: block;
+
+  margin-top: 9px;
+
+  font-size: 21px;
+
+  letter-spacing: -0.5px;
+}
+
+.fc-matched {
+  display: block;
+
+  margin-top: 9px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  color: #00a95c;
+}
+
+.fc-transaction-card small {
+  display: block;
+
+  margin-top: 10px;
+
+  font-size: 8px;
+
+  color: #8a97aa;
+}
+
+
+/* =========================================================
+   CHART CARD
+   ========================================================= */
+
+.fc-chart-card {
+  right: 5%;
+  top: 61%;
+
+  width: 310px;
+
+  padding: 20px 20px 18px;
+}
+
+.fc-match-rate {
+  margin-top: 12px;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  color: #0066ff;
+}
+
+.fc-chart {
+  position: relative;
+
+  height: 95px;
+
+  margin-top: 7px;
+}
+
+.fc-chart::before {
+  content: "";
+
+  position: absolute;
+
+  left: 5%;
+  right: 5%;
+  bottom: 10px;
+
+  height: 3px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0066ff 0%,
+      #0066ff 35%,
+      #0066ff 65%,
+      #00c853 100%
+    );
+
+  transform:
+    rotate(-12deg)
+    skewY(-5deg);
+
+  border-radius: 10px;
+
+  box-shadow:
+    20px -18px 0 -1px #0066ff,
+    70px -38px 0 -1px #0066ff,
+    125px -48px 0 -1px #0066ff,
+    190px -67px 0 -1px #00c853;
+}
+
+.fc-chart span {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #0066ff;
+
+  z-index: 2;
+}
+
+.fc-chart span:nth-child(1) {
+  left: 5%;
+  bottom: 8px;
+}
+
+.fc-chart span:nth-child(2) {
+  left: 28%;
+  bottom: 30px;
+}
+
+.fc-chart span:nth-child(3) {
+  left: 48%;
+  bottom: 49px;
+}
+
+.fc-chart span:nth-child(4) {
+  left: 69%;
+  bottom: 60px;
+}
+
+.fc-chart span:nth-child(5) {
+  right: 5%;
+  bottom: 79px;
+
+  background: #00c853;
+}
+
+.fc-chart-card small {
+  display: block;
+
+  font-size: 8px;
+
+  color: #8a97aa;
+}
+
+.fc-chart-card small strong {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  color: #536278;
+}
+
+
+/* =========================================================
+   SECURITY CARD
+   ========================================================= */
+
+.fc-security-card {
+  right: 24%;
+  bottom: 10%;
+
+  width: 200px;
+
+  padding: 16px;
+}
+
+.fc-check {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #dff9eb;
+
+  color: #00b85c;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  float: left;
+
+  margin-right: 10px;
+}
+
+.fc-security-card > div:nth-child(2) strong {
+  display: block;
+
+  padding-top: 1px;
+
+  font-size: 10px;
+}
+
+.fc-security-card > div:nth-child(2) small {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 7px;
+
+  color: #8995a6;
+}
+
+.fc-security-status {
+  clear: both;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 17px;
+
+  padding-top: 10px;
+
+  border-top: 1px solid #e8edf3;
+
+  font-size: 7px;
+
+  color: #9aa6b6;
+}
+
+.fc-security-status strong {
+  color: #00ad5b;
+}
+
+
+/* =========================================================
+   OTHER SCENES
+   ========================================================= */
+
+.fc-panel-content {
+  position: absolute;
+
+  left: 7%;
+  top: 50%;
+
+  width: min(650px, 46%);
+
+  transform: translateY(-50%);
+
+  text-align: left;
+
+  z-index: 30;
+}
+
+.fc-panel h2 {
+  margin: 0;
+
+  font-size: clamp(
+    58px,
+    7vw,
+    110px
+  );
+
+  line-height: 0.92;
+
+  letter-spacing: -6px;
+
+  font-weight: 750;
+
+  color: #061525;
+}
+
+.fc-panel h2 span {
+  color: #0066ff;
+}
+
+.fc-panel-control,
+.fc-panel-security,
+.fc-panel-operations {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(0, 102, 255, 0.10),
+      transparent 35%
+    ),
+    #f5f8fc;
+}
+
+.fc-panel-control .fc-description,
+.fc-panel-security .fc-description,
+.fc-panel-operations .fc-description {
+  margin-left: 0;
+  margin-right: 0;
+
+  color: #68778f;
+}
+
+.fc-description {
+  max-width: 850px;
+
+  margin: 32px auto 0;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.68);
+}
+
+
+/* =========================================================
+   SCENE VISUALS
+   ========================================================= */
+
+.fc-visual {
+  position: absolute;
+
+  z-index: 20;
+
+  top: 50%;
+  right: 4%;
+
+  width: min(760px, 52vw);
+
+  max-height: 78vh;
+
+  object-fit: contain;
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+.fc-visual-reconciliation,
+.fc-visual-security,
+.fc-visual-operations {
+  right: 3%;
+
+  width: min(800px, 55vw);
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.fc-progress-track {
+  position: absolute;
+
+  z-index: 100;
+
+  right: 28px;
+
+  top: 18%;
+  bottom: 18%;
+
+  width: 2px;
+
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fc-progress {
+  width: 100%;
+
+  height: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #0066ff,
+      #00c853
+    );
+
+  box-shadow:
+    0 0 14px rgba(0, 102, 255, 0.65);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .fc-panel-hero h1 {
+    font-size: clamp(
+      62px,
+      8.5vw,
+      95px
+    );
+
+    letter-spacing: -5px;
+  }
+
+  .fc-transaction-card {
+    right: 5%;
+  }
+
+  .fc-chart-card {
+    right: 2%;
+  }
+
+  .fc-security-card {
+    right: 20%;
+  }
+
+  .fc-panel-content {
+    left: 5%;
+
+    width: 48%;
+  }
+
+  .fc-visual {
+    width: 48vw;
+
+    right: 1%;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 750px) {
+
+  .fc-experience {
+    min-height: 700px;
+  }
+
+  .fc-scene {
+    min-height: 700px;
+  }
+
+  .fc-hero-content {
+  position: absolute;
+
+  left: 43%;
+  top: 48%;
+
+  width: min(820px, 62%);
+
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+
+  z-index: 40;
+}
+
+  .fc-panel-hero h1 {
+    font-size: 54px;
+
+    letter-spacing: -4px;
+
+    white-space: normal;
+  }
+
+ .fc-panel-hero .fc-description {
+  width: min(650px, 100%);
+
+  max-width: 650px;
+
+  margin: 30px auto 0;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+  .fc-scroll-indicator span {
+    min-width: 210px;
+
+    padding: 14px 20px;
+  }
+
+  .fc-hero-visual {
+    opacity: 0.95;
+  }
+
+  .fc-transaction-card {
+  right: 7%;
+  top: 27%;
+
+    width: 150px;
+
+    padding: 13px;
+  }
+
+  .fc-chart-card {
+  right: 5%;
+  top: 61%;
+
+    width: 190px;
+
+    padding: 14px;
+  }
+
+  .fc-security-card {
+    left: 5%;
+    right: auto;
+    bottom: 5%;
+
+    width: 155px;
+  }
+
+  .fc-panel-content,
+  .fc-panel-hero .fc-panel-content {
+    left: 50%;
+    top: 35%;
+
+    width: 88%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+  }
+
+  .fc-panel h2 {
+    font-size: 48px;
+
+    letter-spacing: -3px;
+  }
+
+  .fc-panel .fc-description {
+    font-size: 15px;
+  }
+
+  .fc-panel-control .fc-description,
+  .fc-panel-security .fc-description,
+  .fc-panel-operations .fc-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .fc-visual {
+    top: auto;
+
+    bottom: 4%;
+
+    right: 5%;
+
+    width: 90%;
+
+    max-height: 40vh;
+
+    transform: none;
+  }
+
+  .fc-progress-track {
+    right: 12px;
+
+    top: 15%;
+    bottom: 15%;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fc-experience,
+  .fc-scene {
+    height: auto;
+  }
+}
+
+/* =========================================================
+   HERO NAVIGATION — ABOUT US / LOGIN
+   ========================================================= */
+
+.fc-panel-hero {
+  position: relative;
+}
+
+/*
+ * Navigation sits naturally on the
+ * top-left of the dark hero section.
+ */
+
+.fc-hero-nav {
+  position: absolute;
+  top: 34px;
+  left: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  z-index: 100;
+}
+
+/*
+ * Navigation links
+ */
+
+.fc-nav-link {
+  position: relative;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  padding: 6px 0;
+
+  opacity: 0.92;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/*
+ * Hover
+ */
+
+.fc-nav-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/*
+ * Small underline animation
+ */
+
+.fc-nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: #ffffff;
+
+  transition: width 0.3s ease;
+}
+
+.fc-nav-link:hover::after {
+  width: 100%;
+}
+
+/*
+ * Login gets slightly stronger emphasis
+ */
+
+.fc-login-link {
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
+.fc-about {
+  position: relative;
+
+  min-height: 520px;
+
+  display: flex;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(0, 102, 255, 0.08),
+      transparent 45%
+    ),
+    #f5f8fc;
+
+  padding: 100px 8%;
+}
+
+.fc-about-inner {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fc-about .fc-eyebrow {
+  margin-bottom: 18px;
+}
+
+.fc-about h2 {
+  margin: 0;
+
+  color: #071a33;
+
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.fc-about h2 span {
+  color: #1266ff;
+}
+
+.fc-about-description {
+  max-width: 760px;
+
+  margin: 30px auto 0;
+
+  color: #6f8199;
+
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SMOOTH ABOUT SCROLL
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .fc-hero-nav {
+    top: 24px;
+    left: 24px;
+
+    gap: 22px;
+  }
+
+  .fc-nav-link {
+    font-size: 14px;
+  }
+
+  .fc-about {
+    min-height: 460px;
+    padding: 80px 24px;
+  }
+
+  .fc-about h2 {
+    font-size: clamp(42px, 12vw, 64px);
+  }
+
+  .fc-about-description {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+}
