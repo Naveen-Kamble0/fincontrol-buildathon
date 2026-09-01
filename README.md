@@ -125,4 +125,4 @@ The system is designed so that additional AI-driven capabilities and production 
 
 This repository contains the source code for FinControl AI.
 
-Built by **Naveen Kamble**.#
+Built by **Naveen Kamble**.
